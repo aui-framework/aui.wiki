@@ -154,7 +154,7 @@ Let's analyze this code line by line:
 - `setContents( ... )` updates the contents of the container (of the window in our case);
 - `Stacked { ... }` means the container of `AStackedLayout` layout manager, basically it centers all of its children
    specified in the curly braces;
-   ![Stacked](imgs/stacked1.jpg)
+   ![](https://github.com/aui-framework/aui/blob/master/docs/imgs/stacked1.jpg?raw=true)
 - `_new<ALabel>("Hello world!")` is the only child of the stacked container, `_new` is an alias for the
   `std::make_shared` function which returns `std::shared_ptr`, `ALabel` is a simple label (text on the screen),
   arguments in braces are used to construct `ALabel`;
