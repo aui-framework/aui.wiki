@@ -13,6 +13,18 @@ AUI's code should be kept with the following code style:
 - Structures: commonly holds some data and does not have member functions; `CamelCase`.
               Also used for template-based functionality (like `stl`, `AUI/Traits/`), in that case, `snake_case` used
               for file names, struct name and its member functions
+- Constructors: move semantics:
+```cpp
+class User {
+private:
+  AString mUsername;
+
+public:
+  // User(const AString& username): mUsername(username) {} <--- outdated
+  // use this instead:
+  User(AString username): mUsername(std::move(username)) {}
+};
+```
 
 
 # Assertions
