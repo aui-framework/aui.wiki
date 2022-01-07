@@ -16,7 +16,7 @@ nullsafe(getAnimator())->postRender(this);
 which is shorter, avoids code duplication and calls `getAnimator()` only once because `nullsafe` expands to:
 
 ```cpp
-if (auto _tmp = (getAnimator())) _tmp->postRender(this);
+if (auto& _tmp = (getAnimator())) _tmp->postRender(this);
 ```
 
 # let
