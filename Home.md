@@ -1,6 +1,6 @@
 Welcome to AUI's wiki!
 
-![Windows](imgs/win.jpg)
+![Windows](imgs/windows.jpg)
 ![Linux](imgs/linux.png)
 ![macOS](imgs/macos.jpg)
 ![Android](imgs/android.jpg)
