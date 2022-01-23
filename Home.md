@@ -1,10 +1,13 @@
 Welcome to AUI's wiki!
-
-![Windows](imgs/windows.jpg)
-![Linux](imgs/linux.png)
-![macOS](imgs/macos.jpg)
-![Android](imgs/android.jpg)
-![iOS](imgs/ios.jpg)
+<p>
+<img src="https://github.com/aui-framework/aui/wiki/imgs/windows.jpg" width="200" />
+<img src="https://github.com/aui-framework/aui/wiki/imgs/linux.png" width="200" />
+<img src="https://github.com/aui-framework/aui/wiki/imgs/macos.jpg" width="200" />
+</p>
+<p>
+<img src="https://github.com/aui-framework/aui/wiki/imgs/android.jpg" width="300" />
+<img src="https://github.com/aui-framework/aui/wiki/imgs/ios.jpg" width="300" />
+</p>
 
 [Getting started with AUI](https://github.com/aui-framework/aui/wiki/Getting-started-with-AUI)
 
