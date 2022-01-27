@@ -19,6 +19,19 @@ which is shorter, avoids code duplication and calls `getAnimator()` only once be
 if (auto& _tmp = (getAnimator())) _tmp->postRender(this);
 ```
 
+
+Since `nullsafe` is a macro expanding to `if`, you can use `else` keyword:
+
+```cpp
+nullsafe(getWindow())->flagRedraw(); else ALogger::info("Window is null!");
+```
+
+and even combine multiple `nullsafe` statements:
+
+```cpp
+nullsafe(getWindow())->flagRedraw(); else nullsafe(AWindow::current())->flagRedraw();
+```
+
 # let
 
 `let` allows to call methods of newly created objects right in place. For example:
