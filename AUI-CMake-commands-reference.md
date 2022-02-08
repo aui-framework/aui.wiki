@@ -62,7 +62,7 @@ Specify SVG icon location (defaults to `icon.svg` if exists).
 |--------|--------|------|
 |Windows|||
 |Linux|+||
-|macOS|+||
+|macOS|+|generates `*.icns` file from your `svg`|
 |Android|+||
 |iOS|+||
 
