@@ -14,6 +14,8 @@ aui_app(
     [COPYRIGHT <copyright-string>]
     [VERSION <version>]
 
+    [NO_INCLUDE_CPACK]
+
     # linux only
     [LINUX_DESKTOP <path-to-desktop-file>]
     
@@ -102,6 +104,10 @@ Specify application version. If not set, the value of `PROJECT_VERSION` used ins
 |macOS|+||
 |Android|+||
 |iOS|+||
+
+### NO_INCLUDE_CPACK
+
+By default `aui_app` includes CPack in order to allow to generate packages using CPack. You can disable this behaviour by specifying `NO_INCLUDE_CPACK` flag.
 
 ### LINUX_DESKTOP
 
