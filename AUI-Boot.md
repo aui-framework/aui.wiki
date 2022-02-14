@@ -51,3 +51,32 @@ Commit hash, tag or branch name to `checkout`.
 ### COMPONENTS
 List of components to import which will be passed to `find_package`. Also, passed as semicolon-separated list to
 dependency's `CMakeLists.txt` via `AUI_BOOT_COMPONENTS` variable. 
+
+# Using same dependencies
+## Case 1 
+
+For example, your application uses `aui.core` module, which actually uses `ZLIB`:
+
+![image](https://user-images.githubusercontent.com/19491414/153878183-fa92b4b5-c2f8-4516-8923-71a447cb1aa3.png)
+
+
+When you also want to use `ZLIB`.
+
+**Without AUI.Boot**, you'd place (and compile) another copy of `ZLIB` whose version may differ from `ZLIB` that `aui.core` uses, causing you to stuck with dependency hell:
+
+![image](https://user-images.githubusercontent.com/19491414/153878258-cacdd4f1-8e2c-45d7-87d0-662ae0a02b28.png)
+
+
+**With AUI.Boot**, you'd not even use AUI.Boot's functions! Just use `find_package(ZLIB REQUIRED)` and link it to your application with `target_link_libraries(YourApplication PRIVATE ZLIB::ZLIB)`, because AUI.Boot forwards location of used dependencies to your project. Your application and AUI are using the same `ZLIB`:
+
+
+
+![image](https://user-images.githubusercontent.com/19491414/153878341-fa379cc6-b12d-4896-a535-4879b9d5640d.png)
+
+## Case 2
+
+Another case is `OpenSSL` between `aui.crypt` and `aui.curl`:
+
+![image](https://user-images.githubusercontent.com/19491414/153878364-b214f167-8243-400c-93af-a227af2f961b.png)
+
+Because `libcurl` is not a part of AUI, it uses standard CMake's function to find `OpenSSL` (`find_package`).
