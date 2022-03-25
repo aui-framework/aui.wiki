@@ -12,12 +12,13 @@ AUI's code should be kept with the following code style:
 - Getters: `set...`/`with...` (`lineNumber` -> `setLineNumber(...)`, `accessible` -> `withAccessible(...)`)
 - Structures: commonly holds some data and does not have member functions; `CamelCase`.
               Also used for stl-like functionality (AUI/Traits), in that case, `snake_case` used
-              for file names, struct name and its member functions
+              for file names, struct name and its member functions.
 - Constructors and setters: move semantics. This allows caller to choose whether copy or move the passed object
 - Use const and noexcept whenever possible
 - Tend to not to use macros
 - Use `#pragma once` instead of C-style include guards
 - Use Doxygen
+- Avoid global functions (at least put them to namespaces)
 
 
 Basic example:
@@ -61,4 +62,8 @@ using extra brace pair and `operator,`:
 assert(("your message", expression))
 ```
 
-Do not put algorithm-necessary code inside `assert()` since asserts are removed in release builds on some compilers, i.e. don't `assert(("someAction failed!", someObject->someAction() != 0))` since it leads to hard-to-find bugs on some compilers.
+Do not put algorithm-necessary code inside `assert()` since asserts are removed in release builds on some compilers, i.e. don't `assert(("someAction failed!", someObject->someAction() != 0))` since it leads to hard-to-find bugs.
+
+# STL-like functionality
+
+It's hard to say which functionality can be called 'STL-like'. Commonly, any iterator-based algorithm (i.e. `aui::binary_search`), global functions, trait structs are STL-like functionality. The final goal is to avoid mixed-style expressions like `AString::const_iterator` which hurts eyes.
