@@ -2,7 +2,7 @@
 AUI's code should be kept with the following code style:
 - `No tabs`; only four spaces
 - Row length: up to `120` characters
-- Class names: `CamelCase`. Every framework class name starts with capital '`A`'. Use `GenericSpecific` pattern
+- Class names: `CamelCase`. Every framework public API class name starts with capital '`A`'. Use `GenericSpecific` pattern
   (`EventClose`, not `CloseEvent`, `PacketConnect`, not `ConnectPacket`). Using that convention files group nicely in
   file lists.
 - Functions, variables: `lowerCamelCase`
@@ -11,9 +11,16 @@ AUI's code should be kept with the following code style:
 - Getters: `...` (`lineNumber` -> `lineNumber()`, (field: `mLineNumber` )
 - Getters: `set...`/`with...` (`lineNumber` -> `setLineNumber(...)`, `accessible` -> `withAccessible(...)`)
 - Structures: commonly holds some data and does not have member functions; `CamelCase`.
-              Also used for template-based functionality (like `stl`, `AUI/Traits/`), in that case, `snake_case` used
+              Also used for stl-like functionality (AUI/Traits), in that case, `snake_case` used
               for file names, struct name and its member functions
-- Constructors: move semantics:
+- Constructors and setters: move semantics. This allows caller to choose whether copy or move the passed object
+- Use const and noexcept whenever possible
+- Tend to not to use macros
+- Use `#pragma once` instead of C-style include guards
+- Use Doxygen
+
+
+Basic example:
 ```cpp
 class User {
 private:
@@ -22,7 +29,16 @@ private:
 public:
   // User(const AString& username): mUsername(username) {} <--- outdated
   // use this instead:
-  User(AString username): mUsername(std::move(username)) {}
+  User(AString username) noexcept: mUsername(std::move(username)) {}
+
+  [[nodiscard]
+  const AString& username() const noexcept { // a typical getter; notice the const and noexcept keywords
+    return mUsername;
+  }
+
+  void setUsername(AString username) noexcept { // a typical setter; also uses noexcept
+    mUsername = std::move(username);
+  }
 };
 ```
 
@@ -34,15 +50,15 @@ about it. Also in AUI almost every assertion contains a quick tip how to solve t
 do the same. For example:
 
 ```cpp
-assert(("AAbstractThread::processMessages() should not be called from other thread" &&
+assert(("AAbstractThread::processMessages() should not be called from other thread",
         mId == std::this_thread::get_id()));
 ```
 
 The code above ensures that the function was not called from some other thread. As you can see, the tooltip is produced
-using brace pair and `operator&&`:
+using extra brace pair and `operator,`:
 
 ```cpp
-assert(("your message" && expression))
+assert(("your message", expression))
 ```
 
-Assertions work only if `CMAKE_BUILD_TYPE` set to `Debug`.
+Do not put algorithm-necessary code inside `assert()` since asserts are removed in release builds on some compilers, i.e. don't `assert(("someAction failed!", someObject->someAction() != 0))` since it leads to hard-to-find bugs on some compilers.
