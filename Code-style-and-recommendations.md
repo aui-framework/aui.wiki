@@ -67,3 +67,7 @@ Do not put algorithm-necessary code inside `assert()` since asserts are removed 
 # STL-like functionality
 
 It's hard to say which functionality can be called 'STL-like'. Commonly, any iterator-based algorithm (i.e. `aui::binary_search`), global functions, trait structs are STL-like functionality. The final goal is to avoid mixed-style expressions like `AString::const_iterator` which hurts eyes.
+
+# Template metaprogramming
+
+C++ template instantiation mechanism is Turing complete. However writing and understanding C++ template metaprogramming (TMP) code requires expert knowledge of C++ and a lot of time to understand. Use TMP deliberately.
