@@ -26,6 +26,16 @@ auib_import(sentry https://github.com/getsentry/sentry-native
 target_link_libraries(YOUR_APP PUBLIC sentry::sentry)
 ```
 
+# Importing project as a subdirectory
+
+```
+-DAUI_BOOT_LIB_ADD_SUBDIRECTORY=ON
+```
+, where 'LIB' is external project name. For example, to import AUI as a subdirectory:
+```
+-DAUI_BOOT_AUI_ADD_SUBDIRECTORY=ON
+```
+
 # CMake commands
 
 ## auib_import
