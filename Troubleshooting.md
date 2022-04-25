@@ -1,3 +1,7 @@
+In common removal CMake build directory solves 99% problems.
+
+There're also special cases:
+
 # Target <...> links to target <...> but the target was not found
 Remove the `CMakeCache.txt` file.
 
