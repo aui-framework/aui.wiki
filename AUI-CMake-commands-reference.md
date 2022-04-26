@@ -168,3 +168,7 @@ Specify custom view controller class name. Defaults to `AUIViewController`.
 |Platform|Required|Traits|
 |--------|--------|------|
 |iOS|||
+
+# aui_executable
+
+Wraps standard `add_executable` with AUI's features support.
