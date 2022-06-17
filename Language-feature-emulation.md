@@ -2,12 +2,14 @@ Language feature emulation is a set of functionality that introduces non-standar
 
 # Null safety
 
-The following code:
+Provides nullsafe call support.
+
+## without
 ```cpp
 if (getAnimator()) getAnimator()->postRender(this);
 ```
 
-can be simplified to:
+## with
 
 ```cpp
 nullsafe(getAnimator())->postRender(this);
@@ -47,7 +49,10 @@ can be simplified to:
 auto tf = _new<ATextField>() let { it->setText("Hello!"); };
 ```
 
-It's especially useful when building user interfaces. Without `let`:
+It's especially useful when building user interfaces.
+
+## without
+
 ```cpp
 auto tf1 = _new<ATextField>();
 tf1->setText("Hello!");
@@ -61,7 +66,7 @@ setContents(Vertical {
 });
 ```
 
-with `let`:
+## with
 ```cpp
 setContents(Vertical {
     _new<ATextField>() let { it->setText("Hello!") },
@@ -69,3 +74,24 @@ setContents(Vertical {
 });
 ```
 
+# do_once
+
+Guarantees that the following code block will be executed only once per application execution.
+
+## without
+
+```cpp
+static bool done = false;
+if (!done) {
+    done = true;
+    std::printf("Only once!");
+}
+```
+
+## with
+
+```cpp
+do_once {
+    std::printf("Only once!");
+}
+```
