@@ -15,4 +15,4 @@ Disables HIDPI.
 
 # `AUI_SHARED_PTR_FIND_INSTANCES`
 
-Adds `printAllInstances()` to AUI's shared pointer type (`_`) which prints stacktrace from constructor of every instance of `shared_ptr` (`_`) pointing to that object. Made for debugging purposes to find cycle and unwanted pointers.
+Adds `printAllInstances()` to AUI's shared pointer type (`_`) which prints stacktrace from constructor of every instance of `shared_ptr` (`_`) pointing to that object. Made for debugging purposes to find cycle and unwanted pointers. Dramatically slows the application's performance.
